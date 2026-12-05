@@ -1,0 +1,20 @@
+{
+  "id": "./index.html",
+  "name": "Smart Attendance Automation",
+  "short_name": "Attendance",
+  "description": "Mark student attendance in one tap. Parents of absent or late students get an instant Urdu WhatsApp message, and unanswered alerts become staff call tasks.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0c0c10",
+  "theme_color": "#e8470f",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

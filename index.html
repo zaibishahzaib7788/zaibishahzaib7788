@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e8470f">
+<meta name="description" content="Mark student attendance in one tap. Parents of absent or late students get an instant Urdu message by WhatsApp, SMS or call.">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Attendance">
+<title>Smart Attendance Automation</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%20role%3D%22img%22%20aria-label%3D%22Smart%20Attendance%20logo%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ff7a2f%22/%3E%3Cstop%20offset%3D%22.6%22%20stop-color%3D%22%23c4260a%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%236e1004%22/%3E%3C/linearGradient%3E%0A%3Cpattern%20id%3D%22s%22%20width%3D%2240%22%20height%3D%2240%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2825%29%22%3E%3Crect%20width%3D%2220%22%20height%3D%2240%22%20fill%3D%22%23000%22%20opacity%3D%22.12%22/%3E%3C/pattern%3E%3C/defs%3E%0A%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22116%22%20fill%3D%22url%28%23g%29%22/%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22116%22%20fill%3D%22url%28%23s%29%22/%3E%0A%3Cpolygon%20points%3D%22304%2C52%20138%2C290%20242%2C290%20202%2C462%20378%2C208%20270%2C208%22%20fill%3D%22%23ffd60a%22%20stroke%3D%22%230c0c10%22%20stroke-width%3D%2222%22%20stroke-linejoin%3D%22round%22/%3E%0A%3Ccircle%20cx%3D%22382%22%20cy%3D%22370%22%20r%3D%2286%22%20fill%3D%22%232ee59d%22%20stroke%3D%22%230c0c10%22%20stroke-width%3D%2222%22/%3E%0A%3Cpath%20d%3D%22M338%20372%20L368%20402%20L428%20338%22%20fill%3D%22none%22%20stroke%3D%22%230c0c10%22%20stroke-width%3D%2230%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%0A%3C/svg%3E%0A">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=Noto+Nastaliq+Urdu&display=swap">
+<style>
+:root{--bg:#0c0c10;--panel:#1b1b24;--panel2:#262633;--line:#4a4a60;--fire:#ff5a1f;--volt:#ffd60a;--ink:#fff;--mute:#c4c4d4;--ok:#2ee59d;--bad:#ff5468;--leave:#5aa9ff;--wa:#0f5132;--wain:#2e2e3e;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Barlow","Segoe UI",system-ui,sans-serif;line-height:1.45;-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--volt);outline-offset:2px}
+h1,h2,.btn,.seg button,.pct,.del,.ghost{font-family:"Barlow Condensed","Arial Narrow",Impact,sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 40px}
+.hero{background:repeating-linear-gradient(115deg,rgba(0,0,0,.16) 0 14px,transparent 14px 28px),linear-gradient(135deg,#e8470f,#b91f06 60%,#6e1004);padding:20px 16px 22px;border-radius:0 0 30px 30px}
+.hero .in{max-width:640px;margin:0 auto}
+.row{display:flex;align-items:center;gap:10px}.sp{flex:1}
+h1{font-size:2.4rem;line-height:1;margin:0;font-weight:800;font-style:italic;text-transform:uppercase;letter-spacing:.01em}
+h2{font-size:1.6rem;margin:0;font-weight:800;font-style:italic;text-transform:uppercase;border-left:6px solid var(--fire);padding-left:10px}
+.sub{color:var(--mute);font-size:.92rem;margin:2px 0 0}
+.hero .sub{color:#ffe3d6}
+.ghost{background:rgba(0,0,0,.35);border:2px solid #fff;color:#fff;border-radius:999px;padding:6px 16px;font-size:1rem;font-weight:700}
+.meter{background:rgba(12,12,16,.9);border-radius:20px;padding:14px;margin-top:18px}
+.pct{font-size:4.2rem;line-height:.85;font-weight:800;font-style:italic;color:var(--volt)}.pct small{font-size:1.8rem}
+.lbl{font-weight:700;font-size:1.05rem}
+.blocks{display:flex;gap:4px;margin:14px 0 10px}.blocks i{flex:1;height:14px;border-radius:3px;transform:skewX(-18deg);min-width:3px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border-radius:999px;padding:3px 12px;font-size:.85rem;font-weight:700;background:var(--panel2);border:1.5px solid var(--line)}
+section{margin-top:28px}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:14px;margin-top:12px}
+.st{background:var(--panel2);border:2px solid var(--line);border-left:8px solid var(--c);border-radius:14px;padding:12px;margin:10px 0;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.st:first-child{margin-top:0}.st:last-child{margin-bottom:0}
+.av{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:1.3rem;background:var(--c);color:#111;flex:none;font-family:"Barlow Condensed",sans-serif}
+.nm{font-weight:700;font-size:1.05rem}
+.seg{display:flex;gap:6px;width:100%}
+.seg button{flex:1;min-height:44px;border:2px solid var(--line);background:var(--bg);border-radius:10px;font-size:1.1rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.seg .on-P{background:var(--ok);border-color:var(--ok);color:#04140c}
+.seg .on-A{background:var(--bad);border-color:var(--bad);color:#1a0307}
+.seg .on-L{background:var(--volt);border-color:var(--volt);color:#1a1400}
+.del{border:2px solid var(--line);background:transparent;color:var(--mute);border-radius:10px;padding:5px 12px;font-size:1rem;font-weight:700}
+.del.sure{background:var(--bad);border-color:var(--bad);color:#1a0307}
+.tag{font-size:.85rem;font-weight:700;color:var(--volt)}
+.btn{background:var(--volt);color:#1a1400;border:0;border-radius:12px;padding:11px 18px;font-weight:800;font-size:1.1rem;text-transform:uppercase;letter-spacing:.03em;box-shadow:0 4px 0 #9a8000}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #9a8000}
+.btn.fire{background:var(--fire);color:#1a0600;box-shadow:0 4px 0 #a02f00}
+.btn.alt{background:var(--panel2);color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn.big{width:100%;padding:16px;font-size:1.35rem;margin-top:16px}
+input{width:100%;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);margin-top:6px}
+label{font-size:.9rem;font-weight:700;display:block;margin-top:12px}
+.bub{max-width:88%;padding:8px 12px;border-radius:14px;margin:6px 0}
+.out{background:var(--wa);border-top-right-radius:4px;margin-left:auto}
+.inb{background:var(--wain);border-top-left-radius:4px}
+.ur{direction:rtl;text-align:right;font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic","Segoe UI",Tahoma,serif;line-height:2.1;font-size:1rem}
+.note{font-size:.78rem;color:var(--mute);margin:8px 0 0}
+.bar{height:10px;border-radius:99px;background:var(--bg);border:1.5px solid var(--line);overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;background:var(--volt);transition:width 1s linear}
+.al{padding:12px 0;border-bottom:2px solid var(--line)}.al:last-child{border-bottom:0;padding-bottom:0}.al:first-child{padding-top:0}
+.empty{color:var(--mute);text-align:center;padding:18px 8px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(30px);background:var(--volt);color:#1a1400;padding:11px 18px;border-radius:14px;opacity:0;transition:.25s;pointer-events:none;z-index:9;max-width:92%;text-align:center;font-weight:700}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.login .card{width:100%;max-width:400px;padding:24px}
+.logo{width:84px;margin-bottom:6px}.mark{width:100%;height:auto;display:block}.hero .mark{width:58px;flex:none}
+footer{text-align:center;margin-top:34px;padding-bottom:10px}
+.made{display:inline-block;background:var(--volt);color:#1a1400;padding:9px 20px;border-radius:999px;font-weight:700}
+@media (prefers-reduced-motion:reduce){.bar i,.toast{transition:none}}
+textarea{width:100%;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);margin-top:6px;font:inherit;color:inherit;min-height:130px;resize:vertical}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center}
+.acts .btn{padding:9px 14px;font-size:1rem;text-decoration:none;display:inline-block}
+.btn.wa{background:#25d366;color:#04140c;box-shadow:0 4px 0 #128a41}
+.badge{font-weight:800;font-size:.95rem;border:2px solid currentColor;border-radius:999px;padding:1px 10px;font-family:"Barlow Condensed",sans-serif;white-space:nowrap}
+details summary{cursor:pointer;font-weight:700;font-size:1.05rem}
+.u{display:block;font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic","Segoe UI",Tahoma,serif;font-size:.8rem;line-height:1.7;text-transform:none;letter-spacing:0;font-weight:600}.seg button{padding:4px 2px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+var K="sas_v3",$=function(s){return document.querySelector(s)};
+var SC={P:"#2ee59d",A:"#ff5468",L:"#ffd60a",V:"#5aa9ff"},confirmId=null;
+var DEF={
+A:"السلام علیکم! میں {student} کا سر ہوں۔ آپ کا بیٹا/بیٹی آج کلاس {class} میں غیر حاضر ہے۔ کیا آج اس کی طبیعت خراب ہے یا وہ آج لیٹ ہے؟ مہربانی فرما کر ہمیں بتائیے۔ شکریہ",
+L:"السلام علیکم! میں {student} کا سر ہوں۔ آپ کا بیٹا/بیٹی آج کلاس {class} میں لیٹ ہے۔ مہربانی فرما کر اسے وقت پر بھیجیں۔ شکریہ"};
+var RT={Sick:"طبیعت خراب ہے",Late:"آج لیٹ ہے",Replied:"جواب موصول ہو گیا"};
+function today(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function seed(){return[]}
+function isDemo(x){return/^\+92 300 12345\d\d$/.test(x.phone)&&["Ayesha Khan","Hamza Ali","Fatima Noor","Usman Tariq","Zainab Malik","Bilal Ahmed","Hira Siddiqui","Danish Raza"].indexOf(x.name)>-1}
+var S=null;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!S){try{S=JSON.parse(localStorage.getItem("sas_v2"));if(S)S.fast=false}catch(e){}}
+S=S||{user:null,students:seed(),alerts:[],fast:false};
+S.students=S.students||[];S.alerts=S.alerts||[];S.tpl=S.tpl||{};if(S.tplv!==2){S.tpl={A:DEF.A,L:DEF.L};S.tplv=2}S.tpl.A=S.tpl.A||DEF.A;S.tpl.L=S.tpl.L||DEF.L;S.accts=S.accts||{};
+S.T=S.T||{};S.skip=S.skip||{};
+if(!S.legacyChecked){S.legacyChecked=true;S.legacy=[];try{var o2=JSON.parse(localStorage.getItem("sas_v2"));if(o2&&o2.students)S.legacy=o2.students.filter(function(x){return!isDemo(x)}).map(function(x){x.st="P";return x})}catch(e){}}
+function legAvail(){var used={};Object.keys(S.T).forEach(function(k){(S.T[k].students||[]).forEach(function(x){used[x.id]=1})});return(S.legacy||[]).filter(function(x){return!used[x.id]})}
+function renderLeg(){var el=$("#leg");if(!el||!S.user)return;var k=ukey(S.user.name),a=S.skip[k]?[]:legAvail();
+if(!a.length){el.hidden=true;return}
+el.hidden=false;el.innerHTML='<div class="nm">Purane students mile ('+a.length+')</div><p class="sub">'+a.map(function(x){return esc(x.name)}).join(", ")+'</p><p class="sub">Kya ye aapke students hain?</p><div class="row" style="margin-top:8px"><button class="btn" id="legy">Haan, mere hain</button><button class="btn alt" id="legn">Nahin</button></div>';
+$("#legy").onclick=function(){a.forEach(function(x){S.students.push(x)});save();renderLeg();renderList();renderTop();toast(a.length+" students add ho gaye")};
+$("#legn").onclick=function(){S.skip[k]=true;save();renderLeg()}}
+function loadFor(name){var k=ukey(name),t=S.T[k];
+if(!t){t={students:[],alerts:[],day:today(),tpl:{A:DEF.A,L:DEF.L}};S.T[k]=t}
+t.students=(t.students||[]).filter(function(x){return!isDemo(x)});t.alerts=(t.alerts||[]).filter(function(a){return t.students.some(function(x){return x.id===a.sid})});t.tpl=t.tpl||{};t.tpl.A=t.tpl.A||DEF.A;t.tpl.L=t.tpl.L||DEF.L;
+if(t.day!==today()){t.day=today();t.students.forEach(function(x){x.st="P"});t.alerts=[]}
+S.students=t.students;S.alerts=t.alerts;S.tpl=t.tpl;S.day=t.day}
+if(S.user)loadFor(S.user.name);
+function save(){if(S.user)S.T[ukey(S.user.name)]={students:S.students,alerts:S.alerts,day:S.day,tpl:S.tpl};try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove("show")},2600)}
+function fmt(ms){var s=Math.ceil(ms/1000);return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
+function cnt(k){return S.students.filter(function(s){return s.st===k}).length}
+function mark(id){return'<svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Smart Attendance logo"><defs><linearGradient id="g'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a2f"/><stop offset=".6" stop-color="#c4260a"/><stop offset="1" stop-color="#6e1004"/></linearGradient><pattern id="s'+id+'" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(25)"><rect width="20" height="40" fill="#000" opacity=".12"/></pattern></defs><rect width="512" height="512" rx="116" fill="url(#g'+id+')"/><rect width="512" height="512" rx="116" fill="url(#s'+id+')"/><polygon points="304,52 138,290 242,290 202,462 378,208 270,208" fill="#ffd60a" stroke="#0c0c10" stroke-width="22" stroke-linejoin="round"/><circle cx="382" cy="370" r="86" fill="#2ee59d" stroke="#0c0c10" stroke-width="22"/><path d="M338 372 L368 402 L428 338" fill="none" stroke="#0c0c10" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></svg>'}
+
+/* message + contact links */
+function msg(a){var t=S.tpl[a.kind==="L"?"L":"A"]||DEF[a.kind==="L"?"L":"A"];
+return t.split("{student}").join(a.name).split("{class}").join(S.user?S.user.cls:"")}
+function num(p){var d=String(p).replace(/\D/g,"");if(d.indexOf("00")===0)d=d.slice(2);else if(d.charAt(0)==="0")d="92"+d.slice(1);else if(d.length===10&&d.charAt(0)==="3")d="92"+d;return d}
+var IOS=/iPad|iPhone|iPod/.test(navigator.userAgent);
+function waLink(a){return"https://wa.me/"+num(a.phone)+"?text="+encodeURIComponent(msg(a))}
+function smsLink(a){return"sms:+"+num(a.phone)+(IOS?"&":"?")+"body="+encodeURIComponent(msg(a))}
+function telLink(a){return"tel:+"+num(a.phone)}
+
+function hp(n,p){var t="sas|"+n+"|"+p,h1=0xdeadbeef,h2=0x41c6ce57;for(var i=0;i<t.length;i++){var c=t.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}
+h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return(h2>>>0).toString(16)+(h1>>>0).toString(16)}
+function ukey(n){return n.trim().toLowerCase().replace(/\s+/g," ")}
+function renderLogin(){
+$("#app").innerHTML='<div class="login"><div class="card"><div class="logo">'+mark("2")+'</div><h1>Teacher login</h1><p class="sub">Mark attendance in a minute. Parents get alerted automatically.</p>'+
+'<label for="tn">Teacher name</label><input id="tn" autocomplete="name" placeholder="e.g. Sir Imran">'+
+'<label for="tc">Class / subject</label><input id="tc" value="10th Science">'+
+'<label for="tp">Access PIN</label><input id="tp" type="password" inputmode="numeric" placeholder="4 digits"><p class="note">Pehli baar: jo PIN daloge wo is ustaad ka PIN ban jayega. Uske baad sirf wahi PIN chalega.</p>'+
+'<button class="btn fire big" id="go">Open dashboard</button><footer><span class="made">Made by Shahzeb Student</span></footer></div></div>';
+$("#go").onclick=function(){var n=$("#tn").value.trim(),c=$("#tc").value.trim(),p=$("#tp").value.trim();
+if(!n)return toast("Enter your name to continue");if(!/^\d{4,}$/.test(p))return toast("PIN needs at least 4 digits (numbers only)");
+var k=ukey(n),h=hp(k,p);
+if(S.accts[k]){if(S.accts[k]!==h)return toast("Galat PIN. Is ustaad ka apna PIN dalein")}
+else{S.accts[k]=h;toast("Naya account ban gaya. Ye PIN yaad rakhein")}
+S.user={name:n,cls:c||"Class"};loadFor(n);save();renderApp()}}
+
+function renderApp(){
+if(!S.user)return renderLogin();
+var d=new Date().toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"});
+$("#app").innerHTML='<div class="hero"><div class="in"><div class="row">'+mark("3")+'<div><h1>'+esc(S.user.cls)+'</h1><p class="sub">'+esc(S.user.name)+' · '+d+'</p></div><div class="sp"></div><button class="ghost" id="out">Log out</button></div><div class="meter" id="top"></div></div></div>'+
+'<div class="wrap"><section><div class="row"><h2>Roll call</h2><div class="sp"></div><button class="btn alt" id="allp">All present</button><button class="btn alt" id="addb">Add</button></div>'+
+'<div class="card" id="addf" hidden><label for="an" style="margin-top:0">Student name</label><input id="an"><label for="ap">Parent phone number</label><input id="ap" inputmode="tel" placeholder="+92 300 1234567"><div class="row" style="margin-top:14px"><button class="btn" id="sv">Save student</button><button class="btn alt" id="cn">Cancel</button></div></div>'+
+'<div class="card" id="leg" hidden></div><div class="card" id="list"></div>'+
+'<button class="btn fire big" id="sub"></button><p class="sub" style="text-align:center;margin-top:10px">Every alert has WhatsApp, SMS and Call buttons, so parents without WhatsApp can be reached too. If the parent does not reply to an absent alert in 3 minutes, a call task is created.</p></section>'+
+'<section><h2>Parent alerts</h2><div class="card" id="alerts"></div></section>'+
+'<section><h2>Call tasks</h2><div class="card" id="tasks"></div></section>'+
+'<section><div class="card"><details><summary>Edit Urdu messages</summary>'+
+'<label for="tA">Absent message</label><textarea id="tA" class="ur" dir="rtl"></textarea>'+
+'<label for="tL">Late message</label><textarea id="tL" class="ur" dir="rtl"></textarea>'+
+'<p class="note">Use {student} for the student name and {class} for the class.</p>'+
+'<button class="btn alt" id="tr" style="margin-top:10px">Reset messages</button></details></div></section>'+
+'<section><div class="card"><details><summary>Change PIN</summary>'+
+'<label for="op">Purana PIN</label><input id="op" type="password" inputmode="numeric">'+
+'<label for="np">Naya PIN</label><input id="np" type="password" inputmode="numeric" placeholder="4 digits">'+
+'<button class="btn alt" id="cp" style="margin-top:10px">Save new PIN</button></details></div></section>'+
+'<section><label style="margin:0"><input type="checkbox" id="fast" style="width:auto;margin:0 8px 0 0;vertical-align:middle">Demo speed (3 minutes becomes 20 seconds)</label></section>'+
+'<footer><span class="made">Made by Shahzeb Student</span></footer></div>';
+$("#tA").value=S.tpl.A;$("#tL").value=S.tpl.L;
+$("#tA").onchange=function(){S.tpl.A=this.value.trim()||DEF.A;save();renderAlerts()};
+$("#tL").onchange=function(){S.tpl.L=this.value.trim()||DEF.L;save();renderAlerts()};
+$("#tr").onclick=function(){S.tpl={A:DEF.A,L:DEF.L};save();$("#tA").value=DEF.A;$("#tL").value=DEF.L;renderAlerts();toast("Messages reset")};
+$("#cp").onclick=function(){var k=ukey(S.user.name),o=$("#op").value.trim(),n=$("#np").value.trim();
+if(S.accts[k]&&S.accts[k]!==hp(k,o))return toast("Purana PIN galat hai");
+if(!/^\d{4,}$/.test(n))return toast("Naya PIN kam az kam 4 digits ka ho");
+S.accts[k]=hp(k,n);save();$("#op").value="";$("#np").value="";toast("PIN badal gaya ✅")};
+$("#out").onclick=function(){save();S.user=null;S.students=[];S.alerts=[];save();renderLogin()};
+$("#allp").onclick=function(){S.students.forEach(function(s){s.st="P"});S.alerts.forEach(function(a){if(!a.arrived){a.arrived=true;a.call=false}});save();renderList();renderTop();renderAlerts();toast("Everyone marked present")};
+$("#addb").onclick=function(){$("#addf").hidden=false;$("#an").focus()};
+$("#cn").onclick=function(){$("#addf").hidden=true};
+$("#sv").onclick=function(){var n=$("#an").value.trim(),p=$("#ap").value.trim();if(!n||!p)return toast("Add a name and a parent number");
+S.students.push({id:Date.now(),name:n,phone:p,st:"P"});save();$("#addf").hidden=true;$("#an").value="";$("#ap").value="";renderList();renderTop();toast(n+" added")};
+$("#sub").onclick=submit;
+var f=$("#fast");f.checked=!!S.fast;f.onchange=function(){S.fast=f.checked;save()};
+$("#list").onclick=function(e){
+var x=e.target.closest("button[data-del]");
+if(x){var id=Number(x.dataset.del);
+if(confirmId===id){var nm=S.students.filter(function(s){return s.id===id})[0];S.students=S.students.filter(function(s){return s.id!==id});S.alerts=S.alerts.filter(function(a){return a.sid!==id});confirmId=null;save();renderList();renderTop();renderAlerts();toast((nm?nm.name:"Student")+" removed")}
+else{confirmId=id;renderList();toast("Tap Remove again to confirm")}return}
+var b=e.target.closest("button[data-s]");if(!b)return;confirmId=null;
+var s=S.students.filter(function(y){return String(y.id)===b.dataset.id})[0];s.st=b.dataset.s;
+if(s.st==="P")S.alerts.forEach(function(a){if(a.sid===s.id&&!a.arrived){a.arrived=true;a.call=false}});
+save();renderList();renderTop();renderAlerts()};
+$("#alerts").onclick=function(e){
+var c=e.target.closest("a[data-ch]");
+if(c){var cid=c.dataset.id,ch=c.dataset.ch;setTimeout(function(){S.alerts.forEach(function(a){if(String(a.id)===cid){a.sent=ch}});save();renderAlerts()},400);return}
+var b=e.target.closest("button[data-r]");if(b)return reply(+b.dataset.id,b.dataset.r);
+var g=e.target.closest("button[data-arr]");if(g)return arrive(+g.dataset.arr)};
+$("#tasks").onclick=function(e){var b=e.target.closest("button[data-d]");if(!b)return;S.alerts.forEach(function(a){if(String(a.id)===b.dataset.d)a.done=true});save();renderAlerts();toast("Call logged")};
+renderTop();renderList();renderAlerts();renderLeg()}
+
+function renderTop(){
+var t=S.students.length,p=cnt("P"),l=cnt("L"),a=cnt("A"),v=cnt("V"),pct=t?Math.round((p+l+v)/t*100):0;
+var bl=S.students.map(function(s){return'<i style="background:'+SC[s.st]+'"></i>'}).join("");
+$("#top").innerHTML='<div class="row"><div class="pct">'+pct+'<small>%</small></div><div><div class="lbl">in class today</div><div class="sub">'+(p+l+v)+' of '+t+' students</div></div></div><div class="blocks" aria-hidden="true">'+bl+'</div>'+
+'<div class="chips"><span class="chip" style="color:var(--ok)">'+p+' present</span><span class="chip" style="color:var(--bad)">'+a+' absent</span><span class="chip" style="color:var(--volt)">'+l+' late</span><span class="chip" style="color:var(--leave)">'+v+' on leave</span></div>';
+var n=a+l;$("#sub").textContent=n?"Send alerts for "+n+" absent or late":"Submit attendance"}
+
+function renderList(){
+$("#list").innerHTML=S.students.length?S.students.map(function(s){
+var seg=["P","A","L"].map(function(k){return'<button data-id="'+s.id+'" data-s="'+k+'" class="'+(s.st===k?"on-"+k:"")+'" aria-pressed="'+(s.st===k)+'">'+{P:'Present<span class="u">حاضر</span>',A:'Absent<span class="u">غیر حاضر</span>',L:'Late<span class="u">لیٹ</span>'}[k]+'</button>'}).join("");
+var sure=confirmId===s.id;
+return'<div class="st" style="--c:'+SC[s.st]+'"><div class="av">'+esc(s.name.charAt(0).toUpperCase())+'</div><div class="sp"><div class="nm">'+esc(s.name)+'</div>'+(s.st==="V"?'<div class="tag" style="color:var(--leave)">On leave · چھٹی پر (parent ne bataya)</div>':'<div class="sub">'+esc(s.phone)+'</div>')+'</div><button class="del'+(sure?" sure":"")+'" data-del="'+s.id+'">'+(sure?'Tap again<span class="u">دوبارہ دبائیں</span>':'Remove<span class="u">ہٹائیں</span>')+'</button><div class="seg">'+seg+'</div></div>'}).join(""):'<div class="empty">No students yet. Tap Add to create your first student.</div>'}
+
+function submit(){
+var ab=S.students.filter(function(s){return s.st==="A"||s.st==="L"});
+if(!ab.length){toast("Everyone is here. No alerts needed.");return}
+var total=S.fast?20000:180000,now=Date.now(),made=0;
+ab.forEach(function(s){if(S.alerts.some(function(a){return a.sid===s.id&&!a.arrived&&!a.reply}))return;
+S.alerts.unshift({id:now+made,sid:s.id,name:s.name,phone:s.phone,deadline:now+total,total:total,kind:s.st,reply:null,call:false,done:false,arrived:false,sent:null});made++});
+save();renderAlerts();
+if(!made)return toast("Alerts already sent for these students");
+toast(made+" parent alert"+(made===1?"":"s")+" ready. Send by WhatsApp, SMS or Call.");$("#alerts").scrollIntoView({behavior:"smooth",block:"start"})}
+
+function reply(id,r){
+S.alerts.forEach(function(a){if(a.id!==id)return;a.reply=r;a.call=false;
+S.students.forEach(function(s){if(s.id===a.sid){if(r==="Sick")s.st="V";else if(r==="Late")s.st="L"}})});
+save();renderAlerts();renderList();renderTop();toast("Replied ✅")}
+function arrive(id){
+S.alerts.forEach(function(a){if(a.id!==id)return;a.arrived=true;a.call=false;
+S.students.forEach(function(s){if(s.id===a.sid)s.st="P"})});
+save();renderAlerts();renderList();renderTop();toast("Approved ✅ Student aa gaya")}
+
+function renderAlerts(){
+var A=S.alerts,now=Date.now();
+$("#alerts").innerHTML=A.length?A.map(function(a){
+var bd,wait=false;
+if(a.arrived)bd='<span class="badge" style="color:var(--ok)">Approved ✅'+(a.reply?' · Replied ✅':'')+'</span>';
+else if(a.reply)bd='<span class="badge" style="color:var(--ok)">Replied ✅</span>';
+else if(a.call)bd='<span class="badge" style="color:var(--bad)">No reply</span>';
+else if(a.kind==="L")bd='<span class="badge" style="color:var(--volt)">'+(a.sent?"Sent":"Ready")+'</span>';
+else{wait=true;bd='<span class="badge" style="color:var(--volt)">'+(a.sent?"Sent · ":"")+'<span data-txt data-dl="'+a.deadline+'">'+fmt(Math.max(0,a.deadline-now))+'</span></span>'}
+var h='<div class="al"><div class="row"><span class="nm">'+esc(a.name)+'</span><span class="tag">'+(a.kind==="L"?"Late":"Absent")+'</span><div class="sp"></div>'+bd+'</div>';
+h+='<p class="note">Message for the parent (Urdu)</p><div class="bub out ur">'+esc(msg(a))+'</div>';
+h+='<div class="acts"><a class="btn wa" data-ch="wa" data-id="'+a.id+'" target="_blank" rel="noopener" href="'+esc(waLink(a))+'">WhatsApp</a><a class="btn" data-ch="sms" data-id="'+a.id+'" href="'+esc(smsLink(a))+'">SMS</a><a class="btn alt" data-ch="call" data-id="'+a.id+'" href="'+esc(telLink(a))+'">Call</a></div>';
+if(wait)h+='<div class="bar"><i data-bar data-dl="'+a.deadline+'" data-t="'+a.total+'" style="width:'+(Math.max(0,a.deadline-now)/a.total*100)+'%"></i></div>';
+if(a.reply)h+='<p class="note">Parent replied</p><div class="bub inb ur">'+(RT[a.reply]||"")+'</div>';
+if(!a.arrived){h+='<div class="acts"><span class="sub">'+(a.reply?'Student aa gaya?':'Parent ne jawab diya?')+'</span>';
+if(!a.reply){h+=a.kind==="L"?'<button class="btn alt" data-id="'+a.id+'" data-r="Replied">Replied</button>':'<button class="btn alt" data-id="'+a.id+'" data-r="Sick">Bimar</button><button class="btn alt" data-id="'+a.id+'" data-r="Late">Late</button><button class="btn alt" data-id="'+a.id+'" data-r="Replied">Replied</button>'}
+h+='<button class="btn" data-arr="'+a.id+'">Aa gaya ✅</button></div>'}
+return h+'</div>'}).join(""):'<div class="empty">No alerts yet. Mark students absent or late, then send alerts.</div>';
+var T=A.filter(function(a){return a.call&&!a.done&&!a.arrived&&!a.reply});
+$("#tasks").innerHTML=T.length?T.map(function(a){return'<div class="al"><div class="row"><div class="sp"><div class="nm">Call parent of '+esc(a.name)+'</div><div class="sub">'+esc(a.phone)+' · no reply yet</div></div><a class="btn" style="text-decoration:none" href="'+esc(telLink(a))+'">Call</a><button class="btn alt" data-d="'+a.id+'">Done</button></div></div>'}).join(""):'<div class="empty">No pending calls. Nice and quiet.</div>'}
+
+setInterval(function(){
+if(!S.user||!$("#alerts"))return;
+var now=Date.now(),ch=false;
+S.alerts.forEach(function(a){if(!a.reply&&!a.call&&!a.arrived&&a.kind!=="L"&&now>=a.deadline){a.call=true;ch=true}});
+if(ch){save();renderAlerts();toast("No reply in time. Call task created.");return}
+document.querySelectorAll("[data-txt]").forEach(function(e){e.textContent=fmt(Math.max(0,+e.dataset.dl-now))});
+document.querySelectorAll("[data-bar]").forEach(function(e){e.style.width=Math.max(0,(+e.dataset.dl-now)/+e.dataset.t*100)+"%"})},1000);
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
+renderApp();
+</script>
+</body>
+</html>
